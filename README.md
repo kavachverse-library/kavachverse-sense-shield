@@ -1,6 +1,6 @@
 🛡️ SENSE SHIELD - Your Body Can Speak, Even When You Cannot
 
-> Part of KAVACHVERSE - Har Yatra Surakshit, Har Kitab Saath
+Part of KAVACHVERSE - Har Yatra Surakshit, Har Kitab Saath
 
 Founder: Satish Puthran
 Logos Designed & Copyrighted By:© Munazza Khan
