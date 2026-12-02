@@ -3,7 +3,7 @@
 Part of KAVACHVERSE - Har Yatra Surakshit, Har Kitab Saath
 
 Founder: Satish Puthran
-Logos Designed & Copyrighted By:© Munazza Khan
+Logos Designed & Copyrighted By: © Munazza Khan
 
 What is Sense Shield?
 A safety system for women, children and solo travellers. Your body signals danger before you can speak. Sense Shield listens to those signals.
