@@ -9,8 +9,8 @@ Even if you cannot speak, cannot press SOS, cannot call — Your body will press
 
 Wow Quote: In city, you can call for help. In danger, you cannot speak. Sense Shield speaks for you before you fall.
 
-GITHUB REPO: kavachverse-sense-shield
-GITHUB DESCRIPTION: KavachVerse Sense Shield - Heart Rate, SpO2, Stress, Fall Detection, Ambient Sound, Breathing, Alexa - Your Body Can Speak, Even When You Cannot
+GitHub Repo: kavachverse-sense-shield
+GitHub Description: KavachVerse Sense Shield - Heart Rate, SpO2, Stress, Fall Detection, Ambient Sound, Breathing, Alexa - Your Body Can Speak, Even When You Cannot
 
  1. Why Sense Shield Is Needed?
 
@@ -106,13 +106,13 @@ Night Jungle Trek, 11 PM, Bandipur Forest:
 - Flashlight blinks SOS Morse for rescue
 - Black Box records full route + heart + sound for proof
 
-This is WOW. This is Sense Shield + Van Kavach together.
+This is Wow. This is Sense Shield + Van Kavach together.
 
 KavachVerse - Har Yatra Surakshit, Har Kitab Saath
 Sense Shield - Your Body Can Speak, Even When You Cannot
 Van Kavach - Jungle Mein Bhi Kavach Saath
 
-Blueprint LOCKED - Version 2.0 - Sense Shield + Van Kavach Included.
+Blueprint Locked - Version 2.0 - Sense Shield + Van Kavach Included.
 
 Founder : Satish Puthran
 
