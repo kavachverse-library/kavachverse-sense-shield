@@ -2,7 +2,7 @@ KavachVerse - Sense Shield - Body Shield
 
 Full Name: KavachVerse Sense Shield
 
-TAGLINE: Your Body Can Speak, Even When You Cannot
+Tagline: Your Body Can Speak, Even When You Cannot
 
 Meaning: Sense means Your Body Senses Danger. Shield means Protection.
 Even if you cannot speak, cannot press SOS, cannot call — Your body will press SOS for you.
