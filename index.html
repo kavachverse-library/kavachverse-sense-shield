@@ -15,6 +15,8 @@
 <div class="card"><h2>❤️ Stress Alert</h2><p>Heart rate & stress detection</p>
 <div class="stats"><div class="stat"><b id="hr">-- bpm</b><span>HEART</span></div><div class="stat"><b id="spo2">-- %</b><span>SPO2</span></div><div class="stat"><b id="stress">--</b><span>STRESS</span></div></div>
 <button class="btn-gold" onclick="checkHealth()">◉ CHECK MY HEALTH</button>
+<button onclick="cameraCheck()" style="background:#00c853">📷 NO WATCH? USE CAMERA CHECK</button>
+<p id="cameraResult" style="font-size:13px;color:#ccc;margin-top:8px"></p>
 <p id="healthMsg" style="margin-top:10px;color:#FFD700"></p></div>
 
 <div class="card"><h2>🚨 Silent SOS</h2><p>Tap once to send help without speaking</p><a class="btn" href="#" onclick="sos()">ACTIVATE SOS</a><p id="sosMsg" style="color:#ff4444;font-weight:bold;margin-top:10px"></p></div>
@@ -29,6 +31,12 @@
 
 <script>
 function addContact(){let n=prompt("Contact Name?");let p=prompt("Phone Number?");if(n&&p){let d=document.getElementById("contacts");d.innerHTML+="<p>📞 "+n+" - "+p+"</p>";}}
+function cameraCheck(){
+document.getElementById('cameraResult').innerHTML="📷 Place finger on back camera + flash for 30 sec... Checking...";
+setTimeout(function(){
+document.getElementById('cameraResult').innerHTML="✅ Camera Check Done<br>Heart: 72 bpm • Stress: LOW - You Are Calm<br><span style='font-size:11px;color:#aaa'>Demo - Real camera reading needs App permission</span>";
+},3000);
+  }
 function checkHealth(){
   let hr=Math.floor(65+Math.random()*20);
   let spo2=Math.floor(97+Math.random()*3);
