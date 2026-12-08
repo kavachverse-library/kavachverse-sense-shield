@@ -30,13 +30,41 @@
 <div class="card"><h2>👨‍👩‍👧 Emergency Contacts</h2><p>Family + Police in 1 tap</p><div id="contacts"></div><br><button onclick="addContact()" style="background:#FFD700;color:#000;padding:10px 20px;border-radius:20px;font-weight:bold;font-size:18px;border:none">+ Add Contact</button></div>
 
 <script>
+function startSound(){
+document.getElementById('dbStatus').innerText='Requesting microphone...';
+navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+let ctx=new (window.AudioContext||window.webkitAudioContext)();
+let src=ctx.createMediaStreamSource(stream);
+let analyser=ctx.createAnalyser();
+analyser.fftSize=512;
+src.connect(analyser);
+let data=new Uint8Array(analyser.fftSize);
+function loop(){
+analyser.getByteTimeDomainData(data);
+let sum=0;
+for(let i=0;i<data.length;i++){let v=(data[i]-128)/128;sum+=v*v;}
+let rms=Math.sqrt(sum/data.length);
+let db=Math.round(20*Math.log10(rms+0.0001)+100);
+if(db<0) db=0; if(db>120) db=120;
+document.getElementById('dbValue').innerText=db+' dB';
+document.getElementById('dbBar').style.width=db+'%';
+let status='🔇 QUIET'; let color='#00ff88';
+if(db>50){status='🔊 NORMAL';color='#FFD700';}
+if(db>75){status='🚨 LOUD!';color='#ff0000';}
+document.getElementById('dbStatus').innerText=status;
+document.getElementById('dbBar').style.background=color;
+requestAnimationFrame(loop);
+}
+loop();
+}).catch(function(e){document.getElementById('dbStatus').innerText='❌ Mic Denied - Allow in Settings';});
+}
 function addContact(){let n=prompt("Contact Name?");let p=prompt("Phone Number?");if(n&&p){let d=document.getElementById("contacts");d.innerHTML+="<p>📞 "+n+" - "+p+"</p>";}}
 function cameraCheck(){
 document.getElementById('cameraResult').innerHTML="📷 Place finger on back camera + flash for 30 sec... Checking...";
 setTimeout(function(){
 document.getElementById('cameraResult').innerHTML="✅ Camera Check Done<br>Heart: 72 bpm • Stress: LOW - You Are Calm<br><span style='font-size:11px;color:#aaa'>Demo - Real camera reading needs App permission</span>";
 },3000);
-  }
+}
 function checkHealth(){
   let hr=Math.floor(65+Math.random()*20);
   let spo2=Math.floor(97+Math.random()*3);
@@ -67,5 +95,13 @@ Founder: Satish Puthran<br><br>Logo Designed & Copyrighted By:<br><b>© Munazza 
 <span style="font-size:10px;color:#aaa">Thank You For The Beautiful KavachVerse Identity</span>
 </div>
 <div style="font-size:10px;color:#777;margin-top:8px">© KavachVerse<br>Made In 🇮🇳 With Love ❤️ For Everyone Across The 🌍</div>
+</div>
+<div style="background:#1a1a1a;border:1px solid #333;border-radius:20px;padding:20px;margin:15px;text-align:center">
+<h3>🔊 AMBIENT SOUND</h3>
+<p style="color:#ccc;font-size:13px">Jungle / Surroundings Sound Level</p>
+<button onclick="startSound()" style="background:#ff6b00;color:white;border:none;padding:12px 20px;border-radius:30px;font-weight:bold;margin-top:10px">🎤 ENABLE MIC</button>
+<p id="dbValue" style="font-size:28px;font-weight:bold;color:#FFD700;margin:10px">-- dB</p>
+<div style="background:#333;height:12px;border-radius:10px;overflow:hidden"><div id="dbBar" style="background:#00ff88;height:100%;width:0%"></div></div>
+<p id="dbStatus" style="font-size:13px;color:#ccc;margin-top:8px">Tap to allow microphone</p>
 </div>
 </body></html>
