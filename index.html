@@ -1,35 +1,101 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sense Shield - For Everyone</title>
-<style>body{background:#000;color:#fff;font-family:Arial;text-align:center;padding:20px;padding-bottom:10px}h1{color:#FF4D6D}.badge{background:#1a0a10;border:1px solid #FF4D6D;padding:6px 12px;border-radius:20px;font-size:11px;display:inline-block;color:#FF8FA3}.welcome{background:#111;border:1px solid #FF4D6D;border-radius:15px;padding:16px;margin:15px}.welcome h2{font-size:18px}.welcome p{font-size:13px;color:#ccc;line-height:1.5}.card{background:#111;border:1px solid #FF4D6D;border-radius:15px;padding:20px;margin:15px}.card h2{color:#FF4D6D}.card p{font-size:13px;color:#ccc;line-height:1.5}.stats{display:flex;gap:10px;margin-top:12px}.stat{flex:1;background:#000;padding:12px;border-radius:8px;border:1px solid #333}.stat b{font-size:18px;display:block}.stat span{font-size:10px;color:#aaa}.btn{background:#FF4D6D;color:#fff;padding:12px 25px;border-radius:25px;display:inline-block;text-decoration:none;font-weight:bold;border:none;font-size:15px}.btn-gold{background:#FFD700;color:#000;padding:12px 25px;border-radius:25px;font-weight:bold;border:none;font-size:15px}.footer{background:#0a0a0a;border:1px solid #FF4D6D;border-radius:15px;padding:20px;margin:15px}.footer h3{color:#FF4D6D;letter-spacing:2px}.footer p{font-size:12px;color:#aaa;line-height:1.6}.footer .credit{margin-top:14px;padding-top:14px;border-top:1px solid #333;font-size:13px}.footer .credit b{color:#FF4D6D;font-size:15px}</style></head>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sense Shield - KavachVerse</title>
+<style>
+body{background:#111;color:#fff;font-family:Arial;text-align:center;margin:0;padding:10px}
+.card{background:#1a1a1a;border:1px solid #333;border-radius:20px;padding:20px;margin:15px}
+button{background:#ff6b00;color:#fff;border:none;padding:12px 20px;border-radius:30px;font-weight:bold;margin:5px}
+input,textarea{width:90%;padding:10px;border-radius:10px;border:1px solid #444;background:#222;color:#fff;margin:5px}
+</style>
+</head>
 <body>
-<h1>🛡️ SENSE SHIELD</h1>
-<p><b>Your Body Can Speak, Even When You Cannot</b></p>
-<p style="color:#aaa;font-size:12px">FOR EVERYONE • INDIA • WORLD</p>
-<div class="badge">🛡️ PILLAR 2 • KAVACHVERSE</div>
+<h2>🛡️ SENSE SHIELD</h2>
+<p style="color:#ccc">KavachVerse - Sense Your Surroundings</p>
 
-<div class="welcome">
-<h2>Welcome To Sense Shield</h2>
-<p>For <b style="color:#fff">EVERYONE</b> — Seniors, Patients, Trekkers, Solo Travellers, Women & Children.<br>Your body speaks, we listen.</p>
+<div class="card">
+<h3>🚶 STEPS</h3>
+<p id="steps" style="font-size:28px;font-weight:bold">0 Steps</p>
+<button onclick="startSteps()">ENABLE STEPS</button>
 </div>
 
-<div class="card"><h2>❤️ Stress Alert</h2><p>Heart rate & stress detection</p>
-<div class="stats"><div class="stat"><b id="hr">-- bpm</b><span>HEART</span></div><div class="stat"><b id="spo2">-- %</b><span>SPO2</span></div><div class="stat"><b id="stress">--</b><span>STRESS</span></div></div>
-<button class="btn-gold" onclick="checkHealth()">◉ CHECK MY HEALTH</button>
-<button onclick="cameraCheck()" style="background:#00c853;color:white;border:none;padding:12px 20px;border-radius:30px;font-weight:bold;margin-top:10px">📷 NO WATCH?<br>USE CAMERA CHECK</button>
-<p id="cameraResult" style="font-size:13px;color:#ccc;margin-top:8px"></p>
-<p id="healthMsg" style="margin-top:10px;color:#FFD700"></p></div>
+<div class="card">
+<h3>🧭 COMPASS</h3>
+<p id="compass" style="font-size:28px;font-weight:bold">--°</p>
+<button onclick="startCompass()">ENABLE COMPASS</button>
+</div>
 
-<div class="card"><h2>🚨 Silent SOS</h2><p>Tap once to send help without speaking</p><a class="btn" href="#" onclick="sos()">ACTIVATE SOS</a><p id="sosMsg" style="color:#ff4444;font-weight:bold;margin-top:10px"></p></div>
+<div class="card">
+<h3>📍 ALTITUDE / SPEED</h3>
+<p id="altSpeed" style="font-size:18px">-- m | -- km/h</p>
+<button onclick="startGPS()">ENABLE GPS</button>
+</div>
 
-<div class="card"><h2>🚨 Fall Detection</h2><p>If you fall and don't move, Sense Shield auto-sends SOS.</p><p style="color:#FF4D6D">● FALL DETECTION: ON</p><button class="btn-gold" onclick="fallAlert()">TEST FALL ALERT</button><p id="fallMsg" style="margin-top:10px;color:#ff4444;font-weight:bold"></p></div>
+<div class="card">
+<h3>📸 PHOTO</h3>
+<input type="file" accept="image/*" capture="environment" onchange="savePhoto(event)">
+<div id="photoBox"></div>
+</div>
 
-<div class="card"><h2>🔊 Ambient Sound</h2><p>Listens for Help / Scream / Danger — even when you cannot speak.</p><p>● LISTENING: ON</p><button class="btn-gold" onclick="soundAlert()">TEST SOUND ALERT</button><p id="soundMsg" style="margin-top:10px"></p></div>
+<div class="card">
+<h3>📝 JOURNAL</h3>
+<textarea id="journalText" placeholder="Write note..."></textarea><br>
+<button onclick="saveJournal()">ADD JOURNAL</button>
+<div id="journalList" style="text-align:left;font-size:14px"></div>
+</div>
 
-<div class="card"><h2>📍 Safe Route</h2><p>Safe path for solo travel</p><p>✅ Safe Route Checked • Avoid Dark / Risky Roads</p></div>
+<div class="card">
+<h3>🔊 AMBIENT SOUND</h3>
+<p style="color:#ccc;font-size:13px">Jungle / Surroundings Sound Level</p>
+<button onclick="startSound()">🎤 ENABLE MIC</button>
+<p id="dbValue" style="font-size:28px;font-weight:bold;color:#FFD700;margin:10px">-- dB</p>
+<div style="background:#333;height:12px;border-radius:10px;overflow:hidden"><div id="dbBar" style="background:#00ff88;height:100%;width:0%"></div></div>
+<p id="dbStatus" style="font-size:13px;color:#ccc;margin-top:8px">Tap to allow microphone</p>
+</div>
 
-<div class="card"><h2>👨‍👩‍👧 Emergency Contacts</h2><p>Family + Police in 1 tap</p><div id="contacts"></div><br><button onclick="addContact()" style="background:#FFD700;color:#000;padding:10px 20px;border-radius:20px;font-weight:bold;font-size:18px;border:none">+ Add Contact</button></div>
+<p style="color:#888;font-size:12px">KavachVerse • Sense Shield Beta</p>
 
 <script>
+let stepCount=0;
+function startSteps(){
+if(window.DeviceMotionEvent){
+window.addEventListener('devicemotion',function(e){
+let acc=e.accelerationIncludingGravity;
+if(acc && Math.abs(acc.x)>12){stepCount++;document.getElementById('steps').innerText=stepCount+' Steps';}
+});
+document.getElementById('steps').innerText='Walk to count...';
+}else{document.getElementById('steps').innerText='Not Supported';}
+}
+function startCompass(){
+if(window.DeviceOrientationEvent){
+window.addEventListener('deviceorientation',function(e){
+if(e.alpha!=null){document.getElementById('compass').innerText=Math.round(e.alpha)+'°';}
+});
+}else{document.getElementById('compass').innerText='Not Supported';}
+}
+function startGPS(){
+if(navigator.geolocation){
+navigator.geolocation.watchPosition(function(p){
+let alt=p.coords.altitude?Math.round(p.coords.altitude)+' m':'-- m';
+let spd=p.coords.speed?Math.round(p.coords.speed*3.6)+' km/h':'0 km/h';
+document.getElementById('altSpeed').innerText=alt+' | '+spd;
+});
+}else{document.getElementById('altSpeed').innerText='GPS Not Supported';}
+}
+function savePhoto(e){
+let f=e.target.files[0]; if(!f) return;
+let url=URL.createObjectURL(f);
+document.getElementById('photoBox').innerHTML='<img src="'+url+'" style="width:100%;border-radius:15px;margin-top:10px">';
+}
+function saveJournal(){
+let t=document.getElementById('journalText').value;
+if(!t) return;
+let d=document.createElement('div');
+d.innerText='• '+t;
+document.getElementById('journalList').appendChild(d);
+document.getElementById('journalText').value='';
+}
 function startSound(){
 document.getElementById('dbStatus').innerText='Requesting microphone...';
 navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
@@ -39,13 +105,20 @@ let analyser=ctx.createAnalyser();
 analyser.fftSize=512;
 src.connect(analyser);
 let data=new Uint8Array(analyser.fftSize);
+let smoothDb=30;
+let lastUpdate=0;
 function loop(){
 analyser.getByteTimeDomainData(data);
 let sum=0;
 for(let i=0;i<data.length;i++){let v=(data[i]-128)/128;sum+=v*v;}
 let rms=Math.sqrt(sum/data.length);
-let db=Math.round(20*Math.log10(rms+0.0001)+100);
-if(db<0) db=0; if(db>120) db=120;
+let rawDb=Math.round(20*Math.log10(rms+0.0001)+100);
+if(rawDb<0) rawDb=0; if(rawDb>120) rawDb=120;
+smoothDb=Math.round(smoothDb*0.8+rawDb*0.2);
+let now=Date.now();
+if(now-lastUpdate>200){
+lastUpdate=now;
+let db=smoothDb;
 document.getElementById('dbValue').innerText=db+' dB';
 document.getElementById('dbBar').style.width=db+'%';
 let status='🔇 QUIET'; let color='#00ff88';
@@ -53,55 +126,12 @@ if(db>50){status='🔊 NORMAL';color='#FFD700';}
 if(db>75){status='🚨 LOUD!';color='#ff0000';}
 document.getElementById('dbStatus').innerText=status;
 document.getElementById('dbBar').style.background=color;
+}
 requestAnimationFrame(loop);
 }
 loop();
 }).catch(function(e){document.getElementById('dbStatus').innerText='❌ Mic Denied - Allow in Settings';});
 }
-function addContact(){let n=prompt("Contact Name?");let p=prompt("Phone Number?");if(n&&p){let d=document.getElementById("contacts");d.innerHTML+="<p>📞 "+n+" - "+p+"</p>";}}
-function cameraCheck(){
-document.getElementById('cameraResult').innerHTML="📷 Place finger on back camera + flash for 30 sec... Checking...";
-setTimeout(function(){
-document.getElementById('cameraResult').innerHTML="✅ Camera Check Done<br>Heart: 72 bpm • Stress: LOW - You Are Calm<br><span style='font-size:11px;color:#aaa'>Demo - Real camera reading needs App permission</span>";
-},3000);
-}
-function checkHealth(){
-  let hr=Math.floor(65+Math.random()*20);
-  let spo2=Math.floor(97+Math.random()*3);
-  let stress= hr>80 ? 'HIGH - Take Deep Breath' : 'LOW - You Are Calm';
-  document.getElementById('hr').innerText=hr+' bpm';
-  document.getElementById('spo2').innerText=spo2+' %';
-  document.getElementById('stress').innerText=stress.split(' ')[0];
-  document.getElementById('healthMsg').innerText='✅ Heart '+hr+' bpm • SpO2 '+spo2+'% • Stress: '+stress;
-}
-function sos(){document.getElementById('sosMsg').innerText='🚨 SILENT SOS SENT! Location + Health shared. Help is coming.';}
-function fallAlert(){document.getElementById('fallMsg').innerText='🚨 FALL DETECTED! SOS will be sent in 10 seconds if no movement.';}
-function soundAlert(){document.getElementById('soundMsg').innerText='🔊 HELP SOUND DETECTED! Alert sent.';document.getElementById('soundMsg').style.color='#FFD700';}
 </script>
-
-<p><a style="color:#FFD700" href="https://kavachverse-library.github.io/kavachverse-app/">⬅ Back to KavachVerse Home</a></p>
-
-<div class="footer">
-<h3>SENSE <span style="color:#fff">SHIELD</span></h3>
-<p>Your Body Can Speak, Even When You Cannot.<br>Built for Everyone, Everywhere.</p>
-<p style="margin-top:12px">
-<a href="https://kavachverse-library.github.io/kavachverse-app/" style="color:#FF4D6D;text-decoration:none">App</a> • 
-<a href="https://kavachverse-library.github.io/kavachverse-blueprint/" style="color:#FF4D6D;text-decoration:none">Blueprint</a> • 
-<a href="https://kavachverse-library.github.io/kavachverse-van-kavach/" style="color:#FF4D6D;text-decoration:none">Van Kavach</a> • 
-<a href="https://kavachverse-library.github.io/kavachverse-sense-shield/" style="color:#FF4D6D;text-decoration:none">Sense Shield</a>
-</p>
-<div class="credit">
-Founder: Satish Puthran<br><br>Logo Designed & Copyrighted By:<br><b>© Munazza Khan</b><br>
-<span style="font-size:10px;color:#aaa">Thank You For The Beautiful KavachVerse Identity</span>
-</div>
-<div style="font-size:10px;color:#777;margin-top:8px">© KavachVerse<br>Made In 🇮🇳 With Love ❤️ For Everyone Across The 🌍</div>
-</div>
-<div style="background:#1a1a1a;border:1px solid #333;border-radius:20px;padding:20px;margin:15px;text-align:center">
-<h3>🔊 AMBIENT SOUND</h3>
-<p style="color:#ccc;font-size:13px">Jungle / Surroundings Sound Level</p>
-<button onclick="startSound()" style="background:#ff6b00;color:white;border:none;padding:12px 20px;border-radius:30px;font-weight:bold;margin-top:10px">🎤 ENABLE MIC</button>
-<p id="dbValue" style="font-size:28px;font-weight:bold;color:#FFD700;margin:10px">-- dB</p>
-<div style="background:#333;height:12px;border-radius:10px;overflow:hidden"><div id="dbBar" style="background:#00ff88;height:100%;width:0%"></div></div>
-<p id="dbStatus" style="font-size:13px;color:#ccc;margin-top:8px">Tap to allow microphone</p>
-</div>
-</body></html>
+</body>
+</html>
